@@ -44,13 +44,39 @@
       background: #f9fafb;
       border: 1px solid #e5e7eb;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px;
       margin-bottom: 16px;
     }
     .audio-box strong {
       display: block;
       margin-bottom: 8px;
       font-size: 0.95rem;
+    }
+    .tts-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-tts {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-stop {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #ffffff;
+      color: #374151;
     }
     .info-box {
       line-height: 1.65;
@@ -74,23 +100,53 @@
     <span class="badge">동두천 마켓AI · 다국어 스마트 메뉴</span>
     <h1>🍢 족발 (Korean Pork Trotters)</h1>
 
-    <img class="menu-img" src="jokbal.jpg" alt="족발 메뉴 사진" />
+    <img class="menu-img" src="족발.jpg" alt="족발 메뉴 사진" />
 
     <div class="audio-box">
-      <strong>🔊 안내 음성</strong>
+      <strong>🔊 한국어 안내 음성 (MP3)</strong>
       <audio controls style="width: 100%;">
         <source src="jokbal_voice.mp3" type="audio/mpeg" />
         브라우저가 오디오 재생을 지원하지 않습니다.
       </audio>
+
+      <div class="tts-row">
+        <button type="button" class="btn-tts" onclick="speakEnglish()">🇺🇸 Listen in English (TTS)</button>
+        <button type="button" class="btn-stop" onclick="stopSpeech()">정지</button>
+      </div>
     </div>
 
     <div class="info-box">
-      <p><strong>EN:</strong> Freshly boiled Korean pork trotters. Free spicy buckwheat noodles before 6 PM.</p>
-      <p><strong>KO:</strong> 갓 삶은 한국식 족발입니다. 오후 6시 이전 방문 시 막국수 무료 제공.</p>
+      <p><strong>EN:</strong> Freshly boiled Korean pork trotters. Free spicy buckwheat noodles before 6 PM. Contains pork (Non-Halal), soy, wheat.</p>
+      <p><strong>KO:</strong> 갓 삶은 한국식 족발입니다. 오후 6시 이전 방문 시 막국수 무료 제공. 돼지고기(비할랄), 대두, 밀 함유.</p>
       <div class="notice">
         <strong>식문화·알레르기 주의:</strong> 돼지고기 함유(비할랄 / Non-Halal), 대두(콩), 밀 포함
       </div>
     </div>
   </div>
+
+  <script>
+    const englishText =
+      "Dongducheon Market AI. Jokbal: Freshly boiled Korean pork trotters. " +
+      "Free spicy buckwheat noodles before 6 PM. " +
+      "Warning: Contains pork, which is Non-Halal, as well as soy and wheat.";
+
+    function speakEnglish() {
+      if (!("speechSynthesis" in window)) {
+        alert("이 브라우저는 음성 읽기를 지원하지 않습니다.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(englishText);
+      utter.lang = "en-US";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+  </script>
 </body>
 </html>
